@@ -43,6 +43,8 @@
         "otherUserBooks": "Reservations by other users",
         "deleteBook": "Delete reservation",
         "deleteAskConfirmation": "Are you sure you want to delete your reservation?",
+        "deleteYes": "Yes, delete it",
+        "deleteNo": "No, keep it",
         "deleteErrorBooking": "It is not possible to delete a booking for a past court."
     },
     "profile": {

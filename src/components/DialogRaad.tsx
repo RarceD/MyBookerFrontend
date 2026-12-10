@@ -24,6 +24,8 @@ interface DialogProps {
     activate: boolean;
     deactivate: () => void;
     confirmHandler: () => void;
+    confirmText?: string;
+    cancelText?: string;
 }
 
 export default function DialogRaad(props: DialogProps) {
@@ -40,14 +42,14 @@ export default function DialogRaad(props: DialogProps) {
             </DialogContent>
             <DialogActions>
                 <Button variant="text" onClick={() => props.deactivate()}>
-                    {translate('components.cancel')}
+                    {props.cancelText ?? translate('components.cancel')}
                 </Button>
                 <Button
                     variant="contained"
                     onClick={() => props.confirmHandler()}
                     autoFocus
                 >
-                    {translate('components.confirm')}
+                    {props.confirmText ?? translate('components.confirm')}
                 </Button>
             </DialogActions>
         </Dialog>

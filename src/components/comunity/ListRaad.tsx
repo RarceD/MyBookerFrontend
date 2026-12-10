@@ -126,6 +126,8 @@ export default function ListRaad(props: {
             <DialogRaad
                 titleMsg={translate('community.deleteBook')}
                 longMsg={translate('community.deleteAskConfirmation')}
+                confirmText={translate('community.deleteYes')}
+                cancelText={translate('community.deleteNo')}
                 activate={showPopUp}
                 deactivate={() => setShowPopUp(false)}
                 confirmHandler={() => {
