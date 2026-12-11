@@ -42,7 +42,9 @@
         "noBooks": "No hay proximamente",
         "otherUserBooks": "Reservas de otros usuarios",
         "deleteBook": "Borrar reserva",
-        "deleteAskConfirmation": "Está seguro de que quiere eliminar su reserva?",
+        "deleteAskConfirmation": "¿Seguro que quieres borrar tu reserva? La pista quedará libre.",
+        "deleteYes": "Sí, borrar reserva",
+        "deleteNo": "No, mantenerla",
         "deleteErrorBooking": "No es posible borrar una reserva de pista ya pasada."
     },
     "profile": {
