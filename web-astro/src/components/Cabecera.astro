@@ -1,0 +1,20 @@
+---
+import { textos, contacto, idiomas, type Idioma } from '../i18n/textos';
+interface Props { lang: Idioma; }
+const { lang } = Astro.props;
+const t = textos[lang];
+const inicio = idiomas[lang].ruta;
+const menu: [string, string][] = [['como', t.menu.como], ['despacho', t.menu.despacho], ['junta', t.menu.junta], ['precio', t.menu.precio], ['preguntas', t.menu.preguntas]];
+---
+<header class="cab">
+  <div class="env">
+    <a class="marca" href={inicio} aria-label="MeApunto"><img src="/img/logo-96.png" alt="" width="40" height="40" /><span>MeApunto</span></a>
+    <nav class="menu" aria-label="Menú">
+      {menu.map(([id, n]) => <a href={`${inicio}#${id}`}>{n}</a>)}
+    </nav>
+    <div class="cab-acciones">
+      <a class="boton acceder" href={contacto.app}>{t.acceder}</a>
+      <a class="boton boton-principal" href={`${inicio}#contacto`}>{t.pedirDemo}</a>
+    </div>
+  </div>
+</header>

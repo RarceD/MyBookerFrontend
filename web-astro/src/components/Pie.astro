@@ -1,0 +1,23 @@
+---
+import { textos, contacto, idiomas, type Idioma } from '../i18n/textos';
+interface Props { lang: Idioma; ruta?: string; }
+const { lang, ruta = '' } = Astro.props;
+const t = textos[lang];
+---
+<footer class="pie">
+  <div class="env">
+    <span>{t.pie} · <a href={`mailto:${contacto.correo}`}>{contacto.correo}</a></span>
+    <nav aria-label={t.legal.etiqueta}>
+      {lang === 'es' && <a href="/para/">Para quién es</a>}
+      {lang === 'es' && <a href="/reservas/">Qué se puede reservar</a>}
+      {lang === 'es' && <a href="/guias/">Guías</a>}
+      {lang === 'es' && <a href="/alternativas/">Comparativas</a>}
+      <a href={t.rutasLegal.aviso}>{t.legal.aviso}</a>
+      <a href={t.rutasLegal.privacidad}>{t.legal.privacidad}</a>
+      <a href={contacto.app}>{t.legal.vecinos}</a>
+    </nav>
+    <nav class="idiomas" aria-label={t.legal.idioma}>
+      {(Object.keys(idiomas) as Idioma[]).map((l) => <a href={idiomas[l].ruta + ruta} lang={l} hreflang={l} aria-current={l === lang ? 'page' : undefined}>{idiomas[l].nombre}</a>)}
+    </nav>
+  </div>
+</footer>

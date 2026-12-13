@@ -1,0 +1,44 @@
+---
+import Articulo from '../../components/Articulo.astro';
+const preguntas: [string, string][] = [
+  ['¿Qué mayoría hace falta para poner una app de reservas?', 'Es un acuerdo sobre la administración y el uso de los elementos comunes, así que basta la mayoría simple del artículo 17.7 de la Ley de Propiedad Horizontal, salvo que los estatutos pidan otra cosa.'],
+  ['¿Hay que pedir permiso a cada vecino para darle de alta?', 'No hace falta su consentimiento para que la comunidad organice las reservas, pero sí informarle de qué datos se usan y para qué. La comunidad es responsable del tratamiento y la empresa de la app actúa como encargada, con su contrato.'],
+  ['¿Y si algún vecino no quiere usar la app?', 'Conviene dejar una vía para quien no use el móvil: que el administrador o el presidente le haga la reserva o le cree la cuenta. Así nadie queda fuera.'],
+  ['¿Cuánto cuesta y quién lo paga?', 'Lo paga la comunidad como un gasto general más. Las apps de reservas para comunidades cuestan, según sus precios públicos, entre unos 100 y 600 € al año para una urbanización mediana.'],
+];
+---
+<Articulo title="Cómo aprobar en junta un sistema de reservas para la urbanización | MeApunto" description="Qué mayoría hace falta, qué poner en el orden del día, texto del acuerdo listo para copiar y qué dudas plantean los vecinos al aprobar una app de reservas de pistas y zonas comunes." h1="Cómo aprobar en junta un sistema de reservas" entradilla="Pasar de la hoja de la portería o del grupo de WhatsApp a reservar desde el móvil se aprueba en una sola reunión si llegas con el texto preparado y las dudas respondidas." actualizado="2026-12-12" tipo="guia" preguntas={preguntas}>
+  <h2>Qué mayoría hace falta</h2>
+  <p>Organizar las reservas de la pista o de las salas es un acuerdo sobre el uso de los elementos comunes. Según la Ley de Propiedad Horizontal basta la <b>mayoría simple</b> (artículo 17.7): en primera convocatoria, la mayoría de propietarios que represente la mayoría de cuotas, y en segunda, la mayoría de los asistentes que represente más de la mitad de las cuotas presentes. Revisa siempre los estatutos de la comunidad por si piden algo distinto.</p>
+  <p>Las normas de uso (horarios, límites, anulaciones) se aprueban a la vez como <b>normas de régimen interior</b> (artículo 6).</p>
+
+  <h2>Qué llevar a la reunión</h2>
+  <ol>
+    <li><b>El problema, en una frase:</b> las discusiones por la pista, la hoja que nadie respeta o el grupo de WhatsApp saturado.</li>
+    <li><b>Cómo funcionaría:</b> cada vivienda recibe un código, reserva desde el móvil y todos ven quién tiene la pista.</li>
+    <li><b>El coste por vivienda y año:</b> dividido entre las viviendas suele salir a pocos euros al año.</li>
+    <li><b>Las normas propuestas:</b> horario, duración, límite por vivienda y anulaciones.</li>
+    <li><b>Qué pasa con quien no usa el móvil:</b> el administrador le hace la cuenta o la reserva.</li>
+  </ol>
+
+  <h2>Texto para el orden del día</h2>
+  <blockquote><p>[Número]. Aprobación, si procede, de un sistema de reservas por internet para el uso de [la pista de pádel, la pista de tenis y la sala común], de su coste anual con cargo a gastos generales y de las normas de uso de dichas instalaciones.</p></blockquote>
+
+  <h2>Texto del acuerdo para el acta</h2>
+  <blockquote>
+    <p>La junta acuerda, por [mayoría], implantar un sistema de reservas por internet para [la pista de pádel, la pista de tenis y la sala común], con un coste de [importe] € al año más IVA con cargo a gastos generales, y aprobar las normas de uso que se adjuntan como anexo a esta acta. Cada vivienda recibirá un código personal para crear su cuenta. Las viviendas que no dispongan de correo electrónico o de teléfono móvil podrán solicitar al administrador que gestione sus reservas.</p>
+  </blockquote>
+
+  <h2>Las dudas que van a salir</h2>
+  <h3>«Mis padres no saben usar el móvil»</h3>
+  <p>Deja prevista una vía alternativa: el administrador o el presidente reserva por ellos o les crea la cuenta.</p>
+  <h3>«¿Y mis datos?»</h3>
+  <p>La comunidad es la responsable de los datos y la empresa de la app los trata por su cuenta, con un contrato de encargado del tratamiento (artículo 28 del Reglamento General de Protección de Datos). Para reservar basta con la vivienda, un nombre y un correo.</p>
+  <h3>«¿Y si no funciona?»</h3>
+  <p>Pide que el sistema funcione antes de la votación, para que los vecinos lo prueben. En MeApunto lo dejamos funcionando desde el primer día y, si la junta vota que no, se apaga sin coste.</p>
+
+  <nav class="relacionados" slot="relacionados" aria-label="Más guías">
+    <h2>Más guías para la junta</h2>
+    <ul><li><a href="/guias/normas-pista-padel-comunidad-de-vecinos/">Normas de la pista de pádel (con modelo)</a></li><li><a href="/guias/normas-piscina-comunitaria/">Normas de la piscina comunitaria</a></li><li><a href="/alternativas/">Comparativa de apps de reservas</a></li></ul>
+  </nav>
+</Articulo>

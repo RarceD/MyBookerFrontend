@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Pie from '../../components/Pie.astro';
+import { getCollection } from 'astro:content';
+import { publicado } from '../../lib/publicado';
+const guias = [
+  ['/guias/normas-pista-padel-comunidad-de-vecinos/', 'Normas de uso de la pista de pádel', 'Qué decidir y un modelo listo para copiar: horarios, reservas, anulaciones e invitados.'],
+  ['/guias/normas-piscina-comunitaria/', 'Normas de la piscina comunitaria', 'Qué marca la ley, qué decide la junta y un modelo con aforo, turnos e invitados.'],
+  ['/guias/aprobar-en-junta-sistema-de-reservas/', 'Cómo aprobar en junta un sistema de reservas', 'Mayoría necesaria, texto para el orden del día y para el acta, y las dudas que salen.'],
+  ['/guias/funciones-presidente-comunidad-de-vecinos/', 'Funciones del presidente de la comunidad', 'Qué te toca por ley, qué puedes delegar en el administrador y cómo quitarte las quejas de las zonas comunes.'],
+  ['/guias/normas-de-convivencia-comunidad-de-vecinos/', 'Normas de convivencia en la comunidad', 'Qué se puede regular, cómo aprobarlo y un modelo: ruido, zonas comunes, mascotas y basuras.'],
+  ['/guias/convocatoria-junta-de-propietarios/', 'Convocatoria de la junta de propietarios', 'Plazos, qué debe incluir, segunda convocatoria y un modelo para copiar.'],
+];
+const nuevas = (await getCollection('articulos')).filter((a) => publicado(a.data.orden)).sort((x, y) => x.data.orden - y.data.orden)
+  .map((a) => [`/guias/${a.id}/`, a.data.h1, a.data.entradilla]);
+guias.push(...nuevas);
+---
+<Base title="Guías para juntas y administradores de fincas | MeApunto" description="Modelos de normas para la pista de pádel, la piscina, el gimnasio y las zonas comunes, y cómo llevar a la junta un sistema de reservas." lang="es" soloEsteIdioma>
+  <Cabecera lang="es" />
+  <main id="contenido" class="articulo"><div class="env articulo-env">
+    <nav class="migas" aria-label="Estás en"><a href="/">MeApunto</a> › Guías</nav>
+    <h1>Guías para la junta</h1>
+    <p class="entrada">Textos listos para llevar a la reunión: normas, acuerdos y respuestas a las dudas de los vecinos.</p>
+    <ul class="indice">{guias.map(([h, t, d]) => <li><a href={h}><b>{t}</b><span>{d}</span></a></li>)}</ul>
+  </div></main>
+  <Pie lang="es" />
+</Base>

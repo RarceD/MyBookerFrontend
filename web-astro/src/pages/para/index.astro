@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Pie from '../../components/Pie.astro';
+const lista = [
+  ['/', 'Urbanizaciones y comunidades de vecinos', 'Cada vivienda recibe su código por carta y reserva las pistas y salas desde el móvil.'],
+  ['/para/ayuntamientos/', 'Ayuntamientos y pueblos', 'Pistas y salas municipales que los vecinos reservan sin llamar al ayuntamiento.'],
+  ['/para/clubes/', 'Clubes privados y sociedades recreativas', 'Cada socio reserva su turno y las buenas horas se reparten, sin abrir el club al público.'],
+];
+---
+<Base title="Para quién es MeApunto: urbanizaciones, pueblos y clubes | MeApunto" description="MeApunto sirve a cualquier sitio con instalaciones que se usan por turnos: urbanizaciones, comunidades de vecinos, ayuntamientos pequeños y clubes de socios." lang="es" soloEsteIdioma>
+  <Cabecera lang="es" />
+  <main id="contenido" class="articulo"><div class="env articulo-env">
+    <nav class="migas" aria-label="Estás en"><a href="/">MeApunto</a> › Para quién es</nav>
+    <h1>Para quién es MeApunto</h1>
+    <p class="entrada">Para cualquier sitio con pistas o salas que se usan por turnos y un grupo cerrado de personas que las comparte.</p>
+    <ul class="indice">{lista.map(([h, t, d]) => <li><a href={h}><b>{t}</b><span>{d}</span></a></li>)}</ul>
+  </div></main>
+  <Pie lang="es" />
+</Base>

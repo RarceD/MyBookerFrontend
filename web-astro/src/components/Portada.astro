@@ -1,0 +1,162 @@
+---
+// La portada entera; los textos llegan por idioma desde i18n/textos.ts.
+import Base from '../layouts/Base.astro';
+import Cabecera from './Cabecera.astro';
+import Pie from './Pie.astro';
+import { textos, contacto, idiomas, type Idioma } from '../i18n/textos';
+interface Props { lang: Idioma; }
+const { lang } = Astro.props;
+const t = textos[lang];
+const site = 'https://meapunto.online';
+const esquema = [
+  { '@type': 'Organization', '@id': site + '/#org', name: 'MeApunto', url: site + '/', logo: site + '/img/logo-180.png',
+    parentOrganization: { '@type': 'Organization', name: 'Hexenta Software SL', url: 'https://www.hexenta.com' },
+    contactPoint: { '@type': 'ContactPoint', email: contacto.correo, contactType: 'sales', areaServed: 'ES', availableLanguage: ['es', 'en'] } },
+  { '@type': 'SoftwareApplication', name: 'MeApunto', applicationCategory: 'BusinessApplication', operatingSystem: 'Web, Android, iOS',
+    description: t.meta.description, url: site + idiomas[lang].ruta, publisher: { '@id': site + '/#org' }, inLanguage: lang },
+  { '@type': 'FAQPage', inLanguage: lang, mainEntity: t.preguntas.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+const mailto = `mailto:${contacto.correo}?subject=${encodeURIComponent(t.asunto)}`;
+---
+<Base title={t.meta.title} description={t.meta.description} lang={lang} esquema={esquema}>
+  <Cabecera lang={lang} />
+
+  <main id="contenido">
+    <section class="portada">
+      <div class="env">
+        <div class="portada-texto">
+          <h1>{t.h1a} <em>{t.h1b}</em></h1>
+          <p class="entrada">{t.entrada}</p>
+          <div class="acciones">
+            <a class="boton boton-principal" href="#contacto">{t.botonDemo}</a>
+            <a class="boton" href="#como">{t.verComo}</a>
+          </div>
+        </div>
+
+        <div class="escena" aria-hidden="true">
+          <div class="movil"><img src="/img/app-courts.webp" alt="" width="780" height="1688" fetchpriority="high" /></div>
+          <div class="carta">
+            <div class="remite">{t.carta.urba}</div>
+            <p>{t.carta.texto}</p>
+            <div class="codigo"><small>{t.carta.piso}</small><b>OLV.4.1.A</b></div>
+            <p>{t.carta.entra} <b>meapunto.online</b> {t.carta.crea}</p>
+          </div>
+          <p class="nota nota-1">{t.notas[0]}<br />{t.notas[1]}</p>
+          <p class="nota nota-2">{t.notas[2]}<br />{t.notas[3]}</p>
+        </div>
+        <div class="dato">
+          {t.datos.map(([n, d]) => <div><strong>{n}</strong><span>{d}</span></div>)}
+        </div>
+      </div>
+    </section>
+
+    <nav class="caminos" aria-label={t.caminosEtiqueta}>
+      <div class="env">
+        {t.caminos.map((c) => <a href={c.h}><div><b>{c.t}</b><span>{c.d}</span></div><span class="flecha" aria-hidden="true">→</span></a>)}
+      </div>
+    </nav>
+
+    <section class="seccion" id="como">
+      <div class="env">
+        <div class="seccion-cabeza aparece">
+          <h2>{t.vecinoTitulo}</h2>
+          <p>{t.vecinoEntrada}</p>
+        </div>
+        <div class="pantallas">
+          {t.pantallas.map((p) => (
+            <div class="pantalla aparece"><figure>
+              <div class="marco"><img src={`/img/app-${p.img}.webp`} alt={p.alt} width="780" height="1688" loading="lazy" decoding="async" /></div>
+              <figcaption><b>{p.t}</b><span>{p.d}</span><span class="mano">{p.mano}</span></figcaption>
+            </figure></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion despacho" id="despacho">
+      <div class="env">
+        <div class="aparece">
+          <h2>{t.adminTitulo}</h2>
+          <ul class="lista">{t.admin.map((d) => <li><span set:html={d} /></li>)}</ul>
+        </div>
+        <div class="bandeja aparece">
+          <div class="bandeja-cab"><b>{t.bandeja.titulo}</b><span>{t.bandeja.ejemplo}</span></div>
+          <ul>
+            {t.bandeja.filas.map(([quien, msg, hora, hecho]) => (
+              <li><div class="b-arriba"><b>{quien}</b><time>{hora}</time></div><p>«{msg}»</p><span class="hecho">✓ {hecho}</span></li>
+            ))}
+          </ul>
+          <span class="nota-bandeja">{t.bandeja.nota}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="diferencias">
+      <div class="env">
+        <div class="seccion-cabeza aparece">
+          <h2>{t.comparaTitulo}</h2>
+          <p>{t.comparaEntrada}</p>
+        </div>
+        <table class="tabla aparece" data-otras={t.comparaCols[0]} data-nuestra={t.comparaCols[1]}>
+          <thead><tr><td></td><th scope="col">{t.comparaCols[0]}</th><th scope="col">{t.comparaCols[1]}</th></tr></thead>
+          <tbody>
+            {t.compara.map(([a, b, c]) => <tr><th scope="row">{a}</th><td data-col={t.comparaCols[0]}>{b}</td><td data-col={t.comparaCols[1]} set:html={c} /></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="seccion junta" id="junta">
+      <div class="env">
+        <div class="seccion-cabeza aparece">
+          <h2>{t.juntaTitulo}</h2>
+          <p>{t.juntaEntrada}</p>
+          <p><b>{t.juntaGarantia}</b></p>
+        </div>
+        <ol class="paquete aparece">{t.paquete.map(([a, b]) => <li><b>{a}</b><span>{b}</span></li>)}</ol>
+      </div>
+    </section>
+
+    <section class="seccion precio" id="precio">
+      <div class="env">
+        <div class="aparece">
+          <h2>{t.precioTitulo}</h2>
+          <p class="entrada">{t.precioEntrada}</p>
+          <a class="boton boton-principal" href="#contacto">{t.precioBoton}</a>
+        </div>
+        <ul class="aparece">{t.incluye.map(([a, b]) => <li>{a} <span>{b}</span></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="seccion sin-arriba" id="preguntas">
+      <div class="env">
+        <div class="seccion-cabeza"><h2>{t.preguntasTitulo}</h2></div>
+        <div class="preguntas">
+          {t.preguntas.map(([q, a], i) => <details open={i === 0}><summary>{q}</summary><p>{a}</p></details>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="cierre" id="contacto">
+      <div class="env">
+        <div class="aparece">
+          <h2>{t.cierreTitulo}</h2>
+          <p class="entrada">{t.cierreEntrada}</p>
+          <div class="acciones"><a class="boton boton-principal" href={mailto}>{t.botonDemo}</a></div>
+        </div>
+        <div class="persona aparece">
+          <b>{t.persona}</b>
+          <a class="tel" href={`mailto:${contacto.correo}`}>{contacto.correo}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Pie lang={lang} />
+
+  <script>
+    // Cada bloque aparece una vez al entrar en pantalla.
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.aparece').forEach((el) => io.observe(el));
+  </script>
+</Base>

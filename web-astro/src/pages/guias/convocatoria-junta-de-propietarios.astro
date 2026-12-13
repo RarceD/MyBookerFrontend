@@ -1,0 +1,52 @@
+---
+import Articulo from '../../components/Articulo.astro';
+const preguntas: [string, string][] = [
+  ['¿Con cuánta antelación hay que convocar la junta?', 'La ordinaria, con al menos seis días de antelación. Las extraordinarias, con la antelación que sea posible para que llegue a todos los propietarios (artículo 16.3 de la Ley de Propiedad Horizontal).'],
+  ['¿Quién puede convocar la junta?', 'El presidente. También la cuarta parte de los propietarios o un número de ellos que represente al menos el 25 % de las cuotas (artículo 16.1).'],
+  ['¿Puede un vecino pedir que se trate un tema?', 'Sí. Cualquier propietario puede pedir por escrito que la junta trate un asunto de interés para la comunidad, indicando claramente cuál. Se incluye en el orden del día de la siguiente junta (artículo 16.2).'],
+  ['¿Cuándo se celebra la segunda convocatoria?', 'Si en la primera no hay quórum, la junta se celebra en segunda convocatoria en el lugar, día y hora indicados en la citación. Puede ser el mismo día, pasada al menos media hora (artículo 16.2).'],
+];
+---
+<Articulo title="Convocatoria de la junta de propietarios: plazos, contenido y modelo | MeApunto" description="Cómo convocar la junta de propietarios según la Ley de Propiedad Horizontal: quién convoca, plazos, qué debe incluir, segunda convocatoria y un modelo listo para copiar." h1="Convocatoria de la junta de propietarios" entradilla="Una convocatoria mal hecha puede dejar los acuerdos en el aire. Estos son los plazos, lo que tiene que llevar y un modelo que puedes adaptar." actualizado="2026-12-12" tipo="guia" preguntas={preguntas}>
+  <h2>Quién convoca y cuándo</h2>
+  <p>La junta se reúne al menos <b>una vez al año</b> para aprobar los presupuestos y las cuentas. Además, siempre que lo considere conveniente el presidente o lo pidan la cuarta parte de los propietarios o un número que represente al menos el 25 % de las cuotas (artículo 16.1 de la Ley de Propiedad Horizontal).</p>
+
+  <h2>Plazos</h2>
+  <ul>
+    <li><b>Junta ordinaria:</b> al menos seis días de antelación.</li>
+    <li><b>Junta extraordinaria:</b> con la antelación que sea posible para que llegue a todos los propietarios.</li>
+  </ul>
+  <p>La citación se entrega en el domicilio que cada propietario haya designado o, si no lo ha hecho, en su vivienda de la comunidad. Si no es posible, se coloca en el tablón de anuncios o en un lugar visible durante al menos tres días naturales (artículo 9.1.h).</p>
+
+  <h2>Qué debe incluir</h2>
+  <ol>
+    <li>Los <b>asuntos a tratar</b> (el orden del día), redactados con claridad.</li>
+    <li>El <b>lugar, el día y la hora</b> de la primera y, en su caso, de la segunda convocatoria.</li>
+    <li>La <b>lista de propietarios que no están al corriente de pago</b>, advirtiendo de que pueden quedar privados del derecho de voto si no pagan antes de la junta (artículo 16.2).</li>
+    <li>Quién convoca y, si se van a aprobar, los documentos que lo acompañan (cuentas, presupuestos, propuestas).</li>
+  </ol>
+
+  <h2>Modelo de convocatoria</h2>
+  <blockquote>
+    <p><b>Convocatoria de junta [ordinaria / extraordinaria] de propietarios de [nombre de la comunidad]</b></p>
+    <p>Por orden del presidente, se convoca a los propietarios a la junta [ordinaria] que se celebrará el [día] de [mes] de [año] en [lugar], a las [18:00] en primera convocatoria y, de no haber quórum, a las [18:30] en segunda convocatoria, con el siguiente orden del día:</p>
+    <ol>
+      <li>Aprobación, si procede, de las cuentas del ejercicio [año].</li>
+      <li>Aprobación, si procede, del presupuesto para [año].</li>
+      <li>Nombramiento o renovación de cargos.</li>
+      <li>[Aprobación, si procede, de un sistema de reservas por internet para la pista de pádel y de sus normas de uso.]</li>
+      <li>Ruegos y preguntas.</li>
+    </ol>
+    <p>Propietarios que no están al corriente de pago: [lista]. Se advierte de que podrán quedar privados del derecho de voto si no satisfacen la deuda antes de la junta.</p>
+    <p>En [ciudad], a [fecha]. El presidente / El administrador.</p>
+  </blockquote>
+
+  <h2>Después de la junta: el acta</h2>
+  <p>El acta recoge la fecha y el lugar, quién convocó, si fue ordinaria o extraordinaria y en qué convocatoria, los asistentes y representados, el orden del día y los acuerdos con sus votos. La firman el presidente y el secretario al terminar o en los diez días naturales siguientes, y se envía a los propietarios (artículo 19).</p>
+  <p>Si vais a aprobar un sistema de reservas, tienes el texto del acuerdo listo en <a href="/guias/aprobar-en-junta-sistema-de-reservas/">cómo aprobar en junta un sistema de reservas</a>.</p>
+
+  <nav class="relacionados" slot="relacionados" aria-label="Más guías">
+    <h2>Más guías para la junta</h2>
+    <ul><li><a href="/guias/funciones-presidente-comunidad-de-vecinos/">Funciones del presidente</a></li><li><a href="/guias/normas-de-convivencia-comunidad-de-vecinos/">Normas de convivencia (con modelo)</a></li><li><a href="/guias/aprobar-en-junta-sistema-de-reservas/">Cómo aprobar en junta un sistema de reservas</a></li></ul>
+  </nav>
+</Articulo>

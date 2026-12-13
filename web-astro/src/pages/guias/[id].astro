@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import Articulo from '../../components/Articulo.astro';
+import { publicado, fechaDe } from '../../lib/publicado';
+import { llamadas } from '../../lib/llamadas';
+export async function getStaticPaths() {
+  const visibles = (await getCollection('articulos')).filter((a) => publicado(a.data.orden));
+  const lista = visibles.map((v) => ({ id: v.id, h1: v.data.h1, categoria: v.data.categoria }));
+  return visibles.map((a) => ({ params: { id: a.id }, props: { a, lista } }));
+}
+const { a, lista } = Astro.props;
+const { Content } = await render(a);
+const d = a.data;
+const fijas: Record<string, string> = {
+  'normas-pista-padel-comunidad-de-vecinos': 'Normas de uso de la pista de pádel',
+  'normas-piscina-comunitaria': 'Normas de la piscina comunitaria',
+  'aprobar-en-junta-sistema-de-reservas': 'Cómo aprobar en junta un sistema de reservas',
+  'funciones-presidente-comunidad-de-vecinos': 'Funciones del presidente de la comunidad',
+  'normas-de-convivencia-comunidad-de-vecinos': 'Normas de convivencia en la comunidad',
+  'convocatoria-junta-de-propietarios': 'Convocatoria de la junta de propietarios',
+};
+const buscar = (id: string) => lista.find((v) => v.id === id) ?? (fijas[id] ? { id, h1: fijas[id] } : null);
+const elegidos = d.relacionados.map(buscar).filter((x) => x !== null);
+const mismas = lista.filter((v) => v.categoria === d.categoria && v.id !== a.id && !d.relacionados.includes(v.id));
+const rel = [...elegidos, ...mismas].slice(0, 5);
+const fecha = [d.actualizado.toISOString().slice(0, 10), fechaDe(d.orden)].sort().at(-1)!;
+---
+<Articulo title={d.title} description={d.description} h1={d.h1} entradilla={d.entradilla} actualizado={fecha} tipo="guia" preguntas={d.preguntas} llamada={d.categoria === 'ayuntamientos' ? llamadas.ayuntamientos : d.categoria === 'clubes' ? llamadas.clubes : undefined}>
+  <Content />
+  {d.fuentes.length > 0 && <p class="nota-fuente">Fuentes: {d.fuentes.map((f, i) => <>{i > 0 && ' · '}<a href={f.url} rel="nofollow noopener">{f.nombre}</a></>)}.</p>}
+  {rel.length > 0 && (
+    <nav class="relacionados" slot="relacionados" aria-label="Más guías">
+      <h2>Más guías</h2>
+      <ul>{rel.map((r) => <li><a href={`/guias/${r!.id}/`}>{r!.h1}</a></li>)}</ul>
+    </nav>
+  )}
+</Articulo>

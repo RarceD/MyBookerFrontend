@@ -1,0 +1,48 @@
+---
+import Articulo from '../../components/Articulo.astro';
+const preguntas: [string, string][] = [
+  ['¿Son obligatorias las normas de convivencia de la comunidad?', 'Sí, si se aprueban en junta como normas de régimen interior (artículo 6 de la Ley de Propiedad Horizontal). Obligan a todos los propietarios y a quienes vivan en el edificio mientras no se modifiquen.'],
+  ['¿Qué mayoría hace falta para aprobarlas?', 'La mayoría simple del artículo 17.7 de la Ley de Propiedad Horizontal, salvo que los estatutos digan otra cosa.'],
+  ['¿Qué se puede hacer con un vecino que no las cumple?', 'Primero, que el presidente le requiera por escrito que cese. Si son actividades molestas y continúa, la junta puede autorizar la acción de cesación ante el juez (artículo 7.2).'],
+  ['¿Las normas de convivencia pueden prohibir tener mascotas en casa?', 'Las normas de régimen interior regulan el uso de los elementos comunes, no lo que pasa dentro de cada vivienda. Para limitar algo dentro de las viviendas hay que cambiar los estatutos, con unanimidad.'],
+];
+---
+<Articulo title="Normas de convivencia en una comunidad de vecinos (con modelo) | MeApunto" description="Qué normas de convivencia puede aprobar una comunidad de propietarios, cómo hacerlo en junta y un modelo para copiar: ruido, zonas comunes, mascotas, basuras y reservas." h1="Normas de convivencia en una comunidad de vecinos" entradilla="La mayoría de conflictos entre vecinos se repiten: ruido, zonas comunes, mascotas, basuras. Unas normas claras, aprobadas en junta y a la vista de todos, cortan la discusión antes de que empiece." actualizado="2026-12-12" tipo="guia" preguntas={preguntas}>
+  <h2>Qué son y quién las aprueba</h2>
+  <p>La ley las llama <b>normas de régimen interior</b>. Sirven para regular la convivencia y el uso de los servicios y elementos comunes (artículo 6 de la Ley de Propiedad Horizontal). Se aprueban en junta por mayoría simple y obligan a todos mientras no se cambien.</p>
+  <p>No pueden contradecir la ley ni los estatutos. Y no regulan lo que cada uno hace dentro de su vivienda, salvo lo que ya prohíbe la ley: las actividades molestas, insalubres, nocivas, peligrosas o ilícitas (artículo 7.2).</p>
+
+  <h2>Los temas que conviene cubrir</h2>
+  <ul>
+    <li><b>Ruido:</b> horas de descanso, obras y mudanzas. Ten en cuenta la ordenanza de ruido de tu ayuntamiento.</li>
+    <li><b>Zonas comunes:</b> horarios, reservas, invitados y uso de la piscina, las pistas, el gimnasio o la sala.</li>
+    <li><b>Mascotas en zonas comunes:</b> con correa, recoger los excrementos y dónde no pueden entrar.</li>
+    <li><b>Basuras y reciclaje:</b> horarios y dónde se dejan los muebles y voluminosos.</li>
+    <li><b>Garaje y trasteros:</b> velocidad, qué se puede guardar y qué no.</li>
+    <li><b>Fachada y terrazas:</b> tendederos, toldos y elementos visibles, según lo que digan los estatutos.</li>
+  </ul>
+
+  <h2>Modelo de normas de convivencia</h2>
+  <p>Adapta lo que va entre corchetes y quita lo que no aplique a tu comunidad.</p>
+  <blockquote>
+    <p><b>Normas de convivencia de [nombre de la comunidad]</b></p>
+    <ol>
+      <li>Entre las [22:00] y las [8:00] se respetará el descanso de los vecinos: sin música alta, obras ni ruidos de muebles.</li>
+      <li>Las obras se harán de lunes a viernes, de [9:00] a [14:00] y de [16:00] a [19:00], y se avisará al administrador antes de empezar.</li>
+      <li>Las zonas comunes con reserva (pista de pádel, pista de tenis, sala) se usarán solo con reserva previa [en la app de la comunidad] y según sus normas propias.</li>
+      <li>Los animales irán siempre con correa en las zonas comunes. Sus dueños recogerán los excrementos. No pueden entrar en [la piscina ni las zonas de juego infantil].</li>
+      <li>La basura se deposita en los contenedores en bolsa cerrada. Los muebles y voluminosos se dejan solo el día de recogida municipal.</li>
+      <li>En el garaje la velocidad máxima es de [10] km/h. No se pueden guardar materiales inflamables.</li>
+      <li>Los daños en elementos comunes se comunicarán al administrador. Quien los cause responderá de su reparación.</li>
+      <li>El incumplimiento de estas normas se tratará en la junta, que podrá acordar limitar el uso de las zonas comunes y, en los casos del artículo 7.2 de la Ley de Propiedad Horizontal, iniciar las acciones legales que correspondan.</li>
+    </ol>
+  </blockquote>
+
+  <h2>Que se cumplan sin vigilar</h2>
+  <p>Las normas que dependen de que alguien vigile terminan en discusiones. Lo que funciona: que estén a la vista (portal, tablón, app) y que, cuando se puede, las aplique un sistema. Las reservas de pistas y salas son el ejemplo más claro: si la app solo deja una reserva por vivienda y todos ven quién juega, no hay nada que discutir.</p>
+
+  <nav class="relacionados" slot="relacionados" aria-label="Más guías">
+    <h2>Más guías para la junta</h2>
+    <ul><li><a href="/guias/normas-pista-padel-comunidad-de-vecinos/">Normas de la pista de pádel</a></li><li><a href="/guias/normas-piscina-comunitaria/">Normas de la piscina comunitaria</a></li><li><a href="/guias/funciones-presidente-comunidad-de-vecinos/">Funciones del presidente</a></li></ul>
+  </nav>
+</Articulo>

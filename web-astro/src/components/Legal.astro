@@ -1,0 +1,13 @@
+---
+// Páginas legales (solo en español, fuera de Google).
+import Base from '../layouts/Base.astro';
+import Cabecera from './Cabecera.astro';
+import Pie from './Pie.astro';
+interface Props { titulo: string; }
+const { titulo } = Astro.props;
+---
+<Base title={`${titulo} | MeApunto`} description={`${titulo} de meapunto.online`} lang="es" indexar={false}>
+  <Cabecera lang="es" />
+  <main id="contenido" class="legal env"><h1>{titulo}</h1><slot /></main>
+  <Pie lang="es" />
+</Base>
