@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Pie from '../../components/Pie.astro';
+import { competidores } from '../../data/competidores';
+---
+<Base title="Apps de reservas para urbanizaciones: comparativas | MeApunto" description="MeApunto comparado con Apoing, Colindar, Onzane y Supercity, con los datos públicos de cada uno." lang="es" soloEsteIdioma>
+  <Cabecera lang="es" />
+  <main id="contenido" class="articulo"><div class="env articulo-env">
+    <nav class="migas" aria-label="Estás en"><a href="/">MeApunto</a> › Comparativas</nav>
+    <h1>MeApunto comparado con otras apps de reservas</h1>
+    <p class="entrada">Qué hace cada una, cuánto cuesta según su propia web y cuándo conviene cada opción.</p>
+    <ul class="indice">{competidores.map((c) => <li><a href={`/alternativa-a-${c.slug}/`}><b>Alternativa a {c.nombre}</b><span>{c.descripcion}</span></a></li>)}</ul>
+  </div></main>
+  <Pie lang="es" />
+</Base>

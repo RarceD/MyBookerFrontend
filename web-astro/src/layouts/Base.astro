@@ -1,0 +1,65 @@
+---
+// Plantilla común: letras propias, idiomas (hreflang en ambos sentidos y x-default), datos para compartir y aviso de idioma sin redirigir.
+import '../styles/web.css';
+import { idiomas, textos, type Idioma } from '../i18n/textos';
+interface Props { title: string; description: string; lang: Idioma; ruta?: string; indexar?: boolean; esquema?: object[]; soloEsteIdioma?: boolean; }
+const { title, description, lang, ruta = '', indexar = true, esquema = [], soloEsteIdioma = false } = Astro.props;
+const alternas = indexar && !soloEsteIdioma;
+const site = 'https://meapunto.online';
+const url = (l: Idioma) => site + idiomas[l].ruta + ruta;
+const otros = (Object.keys(idiomas) as Idioma[]).filter((l) => l !== lang);
+const sugerencias = soloEsteIdioma ? [] : otros.map((l) => ({ l, href: idiomas[l].ruta + ruta, texto: textos[l].sugerencia }));
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {!indexar && <meta name="robots" content="noindex, follow" />}
+  <link rel="canonical" href={indexar && !soloEsteIdioma ? url(lang) : site + Astro.url.pathname} />
+  {alternas && (Object.keys(idiomas) as Idioma[]).map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
+  {alternas && <link rel="alternate" hreflang="x-default" href={url('es')} />}
+  <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/img/logo-180.png" />
+  <meta name="theme-color" content="#fbf8f3" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MeApunto" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={url(lang)} />
+  <meta property="og:image" content={site + '/img/compartir-' + lang + '.png'} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={idiomas[lang].og} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin />
+  {esquema.length > 0 && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': esquema })} />}
+</head>
+<body>
+  <a class="saltar" href="#contenido">{textos[lang].saltar}</a>
+  <slot />
+  <div class="aviso-idioma" hidden data-sugerencias={JSON.stringify(sugerencias)}>
+    <a href="#"></a><button type="button" aria-label="Cerrar">×</button>
+  </div>
+  <script>
+    // Si el navegador está en otro idioma que tenemos, se sugiere una vez, sin redirigir (así lo pide Google).
+    const caja = document.querySelector<HTMLElement>('.aviso-idioma');
+    if (caja && !localStorage.getItem('idioma-elegido')) {
+      const s: { l: string; href: string; texto: string }[] = JSON.parse(caja.dataset.sugerencias || '[]');
+      const pref = (navigator.languages || [navigator.language]).map((x) => x.slice(0, 2));
+      const elegido = pref[0] !== document.documentElement.lang ? s.find((o) => o.l === pref[0]) : undefined;
+      if (elegido) {
+        const a = caja.querySelector('a')!;
+        a.textContent = elegido.texto; a.href = elegido.href; a.lang = elegido.l;
+        caja.hidden = false;
+        const guardar = () => localStorage.setItem('idioma-elegido', '1');
+        a.addEventListener('click', guardar);
+        caja.querySelector('button')!.addEventListener('click', () => { guardar(); caja.hidden = true; });
+      }
+    }
+  </script>
+</body>
+</html>

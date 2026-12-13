@@ -1,0 +1,50 @@
+---
+// Plantilla de guías y comparativas (solo en español por ahora).
+import Base from '../layouts/Base.astro';
+import Cabecera from './Cabecera.astro';
+import Pie from './Pie.astro';
+import { contacto } from '../i18n/textos';
+interface Props { title: string; description: string; h1: string; entradilla: string; actualizado: string; tipo: 'guia' | 'comparativa' | 'instalacion' | 'para'; preguntas?: [string, string][]; llamada?: { titulo: string; texto: string; asunto: string }; }
+const { title, description, h1, entradilla, actualizado, tipo, preguntas = [] } = Astro.props;
+const llamada = Astro.props.llamada ?? { titulo: '¿Lo vemos con tu urbanización?', texto: 'La dejamos funcionando con sus pistas y normas. Si la junta vota que no, se apaga sin coste.', asunto: 'Demo de MeApunto para mi urbanización' };
+const site = 'https://meapunto.online';
+const url = site + Astro.url.pathname;
+const migas = tipo === 'guia' ? ['Guías', '/guias/'] : tipo === 'instalacion' ? ['Qué se puede reservar', '/reservas/'] : tipo === 'para' ? ['Para quién es', '/para/'] : ['Comparativas', '/alternativas/'];
+const esquema: object[] = [
+  { '@type': 'Article', headline: h1, description, inLanguage: 'es', datePublished: actualizado, dateModified: actualizado, mainEntityOfPage: url,
+    author: { '@type': 'Organization', name: 'MeApunto', url: site + '/' }, publisher: { '@type': 'Organization', name: 'MeApunto', logo: site + '/img/logo-180.png' } },
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'MeApunto', item: site + '/' },
+    { '@type': 'ListItem', position: 2, name: migas[0], item: site + migas[1] },
+    { '@type': 'ListItem', position: 3, name: h1, item: url } ] },
+];
+if (preguntas.length) esquema.push({ '@type': 'FAQPage', mainEntity: preguntas.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+const fecha = new Date(actualizado).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+---
+<Base title={title} description={description} lang="es" esquema={esquema} soloEsteIdioma>
+  <Cabecera lang="es" />
+  <main id="contenido" class="articulo">
+    <div class="env articulo-env">
+      <nav class="migas" aria-label="Estás en"><a href="/">MeApunto</a> › <a href={migas[1]}>{migas[0]}</a></nav>
+      <h1>{h1}</h1>
+      <p class="entrada">{entradilla}</p>
+      <p class="fecha">Actualizado el {fecha}</p>
+      <div class="cuerpo"><slot /></div>
+      {preguntas.length > 0 && (
+        <section class="preguntas-art">
+          <h2>Preguntas frecuentes</h2>
+          <div class="preguntas">{preguntas.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+        </section>
+      )}
+      <aside class="llamada">
+        <div>
+          <b>{llamada.titulo}</b>
+          <p>{llamada.texto}</p>
+        </div>
+        <a class="boton boton-principal" href={`mailto:${contacto.correo}?subject=${encodeURIComponent(llamada.asunto)}`}>Pedir la demo</a>
+      </aside>
+      <slot name="relacionados" />
+    </div>
+  </main>
+  <Pie lang="es" />
+</Base>

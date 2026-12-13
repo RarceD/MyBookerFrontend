@@ -1,0 +1,50 @@
+---
+import Articulo from '../../components/Articulo.astro';
+import { llamadas } from '../../lib/llamadas';
+const preguntas: [string, string][] = [
+  ['¿Cómo saben los vecinos su código?', 'Igual que en las urbanizaciones: cada hogar recibe una carta con su código. El ayuntamiento decide a quién se envía, por ejemplo a los domicilios empadronados, y nosotros preparamos las cartas.'],
+  ['¿MeApunto cobra la tasa o el precio de la pista?', 'No. MeApunto organiza los turnos. Si el ayuntamiento cobra por el uso, lo sigue cobrando como hasta ahora, por ejemplo con un abono anual o en las oficinas.'],
+  ['¿Abre la puerta o enciende la luz de la pista?', 'No. Si la pista funciona con llave o con fichas de luz, se mantiene. Lo que cambia es que ya no hace falta llamar ni pasar por el ayuntamiento para saber si está libre.'],
+  ['¿Y los vecinos mayores o sin correo?', 'Les creamos la cuenta nosotros.'],
+  ['¿Sirve para el frontón, la sala de usos múltiples o el centro cívico?', 'Sí. Cualquier instalación que se use por turnos, cada una con sus horarios y su tiempo máximo.'],
+];
+---
+<Articulo title="Reservas de pistas municipales para pueblos | MeApunto" description="Pistas de pádel y tenis, frontón o salas municipales que los vecinos reservan desde el móvil, sin llamar al ayuntamiento ni apuntarse en una lista del bar." h1="Reservas de las pistas municipales sin llamar al ayuntamiento" entradilla="En muchos pueblos la pista de pádel se reserva llamando al ayuntamiento, apuntándose en el bar o pidiendo la llave a alguien. Con MeApunto, cada vecino reserva desde el móvil y todos ven quién la tiene." actualizado="2026-12-13" tipo="para" preguntas={preguntas} llamada={llamadas.ayuntamientos}>
+  <h2>Lo que pasa en muchos pueblos</h2>
+  <ul>
+    <li>El teléfono del ayuntamiento suena para preguntar si la pista está libre.</li>
+    <li>La lista está en el bar o en la piscina y solo la ve quien pasa por allí.</li>
+    <li>Los mismos de siempre tienen la pista a la mejor hora.</li>
+    <li>En verano, con la gente que vuelve al pueblo, no hay quien la coja.</li>
+  </ul>
+
+  <h2>Cómo funciona</h2>
+  <ol>
+    <li><b>Cada hogar recibe una carta con su código.</b> Con él, el vecino crea su cuenta en un minuto desde el móvil. Una cuenta por hogar.</li>
+    <li><b>El vecino elige pista, día y hora.</b> Tres toques y reservado.</li>
+    <li><b>Todo el pueblo ve quién juega y cuándo.</b> No hay dudas de quién tiene la pista.</li>
+    <li><b>Aviso media hora antes</b>, si el vecino lo activa.</li>
+  </ol>
+
+  <h2>Qué se puede reservar</h2>
+  <p>Pistas de pádel y de tenis, frontón, pista polideportiva, sala de usos múltiples, local social o cualquier espacio municipal que se use por turnos. Cada uno con su horario, su tiempo máximo y sus normas, que salen en la app antes de reservar.</p>
+
+  <h2>El ayuntamiento no tiene que gestionar nada</h2>
+  <ul>
+    <li>Montamos las instalaciones con sus horarios y normas, y preparamos las cartas con los códigos.</li>
+    <li>Al vecino que no se apaña le creamos la cuenta nosotros, y las dudas sobre la app las contestamos nosotros.</li>
+    <li>Sin instalar nada: funciona desde el navegador del móvil o del ordenador.</li>
+  </ul>
+
+  <h2>Lo que no hace</h2>
+  <p>MeApunto no cobra tasas ni abre puertas. Si el uso se paga, el ayuntamiento lo sigue cobrando como ahora. Si la pista se abre con llave o con fichas de luz, se mantiene igual.</p>
+
+  <nav class="relacionados" slot="relacionados" aria-label="Guías para ayuntamientos">
+    <h2>Guías para ayuntamientos</h2>
+    <ul>
+      <li><a href="/guias/reglamento-uso-instalaciones-deportivas-municipales/">Reglamento de uso de las instalaciones deportivas municipales (modelo)</a></li>
+      <li><a href="/guias/ordenanza-pista-de-padel-municipal/">Ordenanza de la pista de pádel municipal: tasa o precio público</a></li>
+      <li><a href="/guias/gestionar-pista-de-padel-municipal/">Cómo gestionar la pista de pádel de un pueblo</a></li>
+    </ul>
+  </nav>
+</Articulo>

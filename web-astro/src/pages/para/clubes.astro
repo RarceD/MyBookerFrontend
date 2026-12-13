@@ -1,0 +1,50 @@
+---
+import Articulo from '../../components/Articulo.astro';
+import { llamadas } from '../../lib/llamadas';
+const preguntas: [string, string][] = [
+  ['¿Cómo entran los socios?', 'Cada socio o familia recibe su código. Con él crea su cuenta en un minuto. Solo reservan los socios del club, sin abrir las pistas al público.'],
+  ['¿Sirve para un club que alquila pistas al público?', 'No es lo nuestro. MeApunto está pensado para repartir pistas entre socios que ya pagan su cuota. Si el club vive de alquilar pistas y cobrar online, hay programas hechos para eso.'],
+  ['¿Cobra las reservas?', 'No. Organiza los turnos. Las cuotas y los alquileres se siguen cobrando como hasta ahora.'],
+  ['¿Se puede limitar el número de reservas por socio?', 'Sí. Se puede dejar una reserva pendiente por socio, para que las mejores horas se repartan.'],
+  ['¿Qué pasa cuando un socio se da de baja?', 'Nos avisáis y le quitamos el acceso.'],
+];
+---
+<Articulo title="Reservas de pistas para clubes privados y sociedades | MeApunto" description="Para clubes sociales, sociedades recreativas y clubes privados: cada socio reserva su pista desde el móvil y todos ven quién juega, sin abrir el club al público." h1="Reservas de pistas para clubes privados y sociedades recreativas" entradilla="Un club de socios no necesita un programa de alquiler de pistas al público. Necesita que cada socio pueda reservar su turno, que las buenas horas se repartan y que nadie discuta en la puerta." actualizado="2026-12-13" tipo="para" preguntas={preguntas} llamada={llamadas.clubes}>
+  <h2>Para qué clubes es</h2>
+  <ul>
+    <li>Clubes sociales y sociedades recreativas con pistas para sus socios.</li>
+    <li>Clubes de tenis y pádel privados, donde juegan solo los socios.</li>
+    <li>Clubes de campo y complejos con varias instalaciones.</li>
+  </ul>
+
+  <h2>Cómo funciona</h2>
+  <ol>
+    <li><b>Cada socio o familia recibe su código.</b> Crea su cuenta en un minuto, sin que la secretaría tenga que darle de alta.</li>
+    <li><b>Reserva pista, día y hora</b> desde el móvil.</li>
+    <li><b>Todos los socios ven quién juega y cuándo.</b></li>
+    <li><b>Aviso media hora antes</b>, si el socio lo activa.</li>
+  </ol>
+
+  <h2>Lo que se configura</h2>
+  <ul>
+    <li><b>Horarios</b> de cada pista, distintos en verano si hace falta.</li>
+    <li><b>Duración de los turnos</b>: una hora u hora y media.</li>
+    <li><b>Límite de reservas por socio</b>, para repartir las mejores horas.</li>
+    <li><b>Las normas del club</b>, a la vista antes de reservar.</li>
+  </ul>
+
+  <h2>La secretaría no tiene que gestionar nada</h2>
+  <p>Damos de alta a los socios, creamos la cuenta de quien no se apaña y arreglamos las contraseñas olvidadas. Las dudas de los socios sobre la app las contestamos nosotros.</p>
+
+  <h2>Lo que no hace</h2>
+  <p>MeApunto no cobra cuotas ni alquileres, no abre puertas y no publica vuestras pistas en ningún buscador. Es un sistema de reservas para los socios, nada más.</p>
+
+  <nav class="relacionados" slot="relacionados" aria-label="Guías para clubes">
+    <h2>Guías para clubes</h2>
+    <ul>
+      <li><a href="/guias/reglamento-interno-club-deportivo/">Reglamento interno de un club deportivo (modelo)</a></li>
+      <li><a href="/guias/libro-de-socios-club-deportivo/">Libro de socios: qué obliga a llevar la ley</a></li>
+      <li><a href="/guias/playtomic-o-reservas-propias-club-privado/">¿Playtomic o reservas propias? Lo que le conviene a un club privado</a></li>
+    </ul>
+  </nav>
+</Articulo>

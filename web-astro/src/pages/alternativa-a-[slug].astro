@@ -1,0 +1,31 @@
+---
+import Articulo from '../components/Articulo.astro';
+import { competidores, nosotros, revisado, type Competidor } from '../data/competidores';
+export function getStaticPaths() { return competidores.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: Competidor };
+const filas: [string, keyof Competidor['filas']][] = [
+  ['Puesta en marcha', 'puesta'], ['Alta de los vecinos', 'altas'], ['Vecinos sin correo', 'sinCorreo'], ['Dudas de los vecinos', 'dudas'],
+  ['Qué es', 'queEs'], ['Precio', 'precio'], ['Prueba', 'prueba'],
+];
+const otros = competidores.filter((o) => o.slug !== c.slug);
+---
+<Articulo title={c.titulo} description={c.descripcion} h1={`Alternativa a ${c.nombre} para urbanizaciones`} entradilla={c.resumen} actualizado={revisado} tipo="comparativa" preguntas={c.preguntas}>
+  <h2>{c.nombre} y MeApunto, punto por punto</h2>
+  <table class="tabla">
+    <thead><tr><td></td><th scope="col">{c.nombre}</th><th scope="col">MeApunto</th></tr></thead>
+    <tbody>{filas.map(([n, k]) => <tr><th scope="row">{n}</th><td data-col={c.nombre}>{c.filas[k]}</td><td data-col="MeApunto">{nosotros[k]}</td></tr>)}</tbody>
+  </table>
+  <p class="nota-fuente">Datos de {c.nombre} tomados de <a href={c.web} rel="nofollow noopener">su web</a> y de <a href={c.precios} rel="nofollow noopener">su página de precios</a> en diciembre de 2026. Pueden haber cambiado: compruébalos allí. Precios sin IVA.</p>
+
+  <h2>Las diferencias que más pesan</h2>
+  {c.diferencias.map(([t, d]) => <><h3>{t}</h3><p>{d}</p></>)}
+
+  <h2>¿Cuál te conviene?</h2>
+  <p>{c.cuandoEllos}</p>
+  <p>{c.cuandoNosotros}</p>
+
+  <nav class="relacionados" slot="relacionados" aria-label="Otras comparativas">
+    <h2>Otras comparativas</h2>
+    <ul>{otros.map((o) => <li><a href={`/alternativa-a-${o.slug}/`}>Alternativa a {o.nombre}</a></li>)}<li><a href="/guias/">Guías para la junta</a></li></ul>
+  </nav>
+</Articulo>

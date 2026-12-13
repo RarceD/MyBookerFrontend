@@ -1,0 +1,19 @@
+# MeApunto
+
+> App de reservas de pistas de pádel, tenis y salas para urbanizaciones y comunidades de vecinos en España. La contrata la comunidad, normalmente a través de su administrador de fincas.
+
+- Cada vivienda recibe por carta un código propio; con él, el vecino crea su cuenta. El administrador no da de alta a nadie.
+- Una cuenta por vivienda. Los vecinos ven sus reservas y las de los demás, con nombre y hora. Aviso opcional 30 minutos antes.
+- Panel para el administrador: buscar por código o correo, crear cuentas, cambiar correo o contraseña, comprobar códigos.
+- En uso en 60 urbanizaciones con 8.660 viviendas (diciembre de 2026).
+- Se paga una cuota anual por vivienda, en una sola factura a la comunidad. Sin alta, sin extras, sin permanencia. Precio cerrado en la demo.
+- Empresa: Hexenta Software SL (Burgos, España). Correo contacto@meapunto.online.
+
+## Páginas
+
+- [Portada en español](https://meapunto.online/)
+- [Portada en inglés](https://meapunto.online/en/)
+- [Guías para la junta](https://meapunto.online/guias/): normas de la pista de pádel y de la piscina, y cómo aprobar en junta un sistema de reservas
+- [Para quién es](https://meapunto.online/para/): urbanizaciones, ayuntamientos y pueblos, clubes privados y sociedades recreativas
+- [Comparativas](https://meapunto.online/alternativas/): MeApunto frente a Apoing, Colindar, Onzane, Supercity y ReservaDeportes
+- [Acceso de vecinos a la app](https://app.meapunto.online)

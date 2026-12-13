@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cabecera from '../../components/Cabecera.astro';
+import Pie from '../../components/Pie.astro';
+import { publicado } from '../../lib/publicado';
+const lista = (await getCollection('reservas')).filter((a) => publicado(a.data.orden)).sort((x, y) => x.data.orden - y.data.orden);
+---
+<Base title="Qué se puede reservar con MeApunto en tu urbanización | MeApunto" description="Pistas de pádel y tenis, gimnasio, sauna, sala común, barbacoa, pista polideportiva, frontón o cargador del garaje: cada vivienda reserva su turno desde el móvil." lang="es" soloEsteIdioma>
+  <Cabecera lang="es" />
+  <main id="contenido" class="articulo"><div class="env articulo-env">
+    <nav class="migas" aria-label="Estás en"><a href="/">MeApunto</a> › Qué se puede reservar</nav>
+    <h1>Todo lo que se puede reservar en la urbanización</h1>
+    <p class="entrada">Cualquier instalación que se use por turnos. Cada una con sus horarios, su tiempo máximo y sus normas, y cada vivienda reserva desde el móvil.</p>
+    <ul class="indice">{lista.map((a) => <li><a href={`/reservas/${a.id}/`}><b>{a.data.instalacion}</b><span>{a.data.entradilla}</span></a></li>)}</ul>
+  </div></main>
+  <Pie lang="es" />
+</Base>

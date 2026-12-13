@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Buscadores con IA: bienvenidos
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://meapunto.online/sitemap-index.xml

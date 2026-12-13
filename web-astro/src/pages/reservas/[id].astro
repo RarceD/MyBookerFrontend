@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content';
+import Articulo from '../../components/Articulo.astro';
+import { publicado, fechaDe } from '../../lib/publicado';
+export async function getStaticPaths() {
+  const visibles = (await getCollection('reservas')).filter((a) => publicado(a.data.orden));
+  const lista = visibles.map((v) => ({ id: v.id, instalacion: v.data.instalacion }));
+  return visibles.map((a) => ({ params: { id: a.id }, props: { a, lista } }));
+}
+const { a, lista } = Astro.props;
+const { Content } = await render(a);
+const d = a.data;
+const otras = lista.filter((v) => v.id !== a.id);
+const fecha = [d.actualizado.toISOString().slice(0, 10), fechaDe(d.orden)].sort().at(-1)!;
+---
+<Articulo title={d.title} description={d.description} h1={d.h1} entradilla={d.entradilla} actualizado={fecha} tipo="instalacion" preguntas={d.preguntas}>
+  <Content />
+  <nav class="relacionados" slot="relacionados" aria-label="Otras instalaciones">
+    {d.relacionados.length > 0 && <><h2>Guías relacionadas</h2><ul>{d.relacionados.map(([h, t]) => <li><a href={h}>{t}</a></li>)}</ul></>}
+    {otras.length > 0 && <><h2>Qué más se puede reservar</h2><ul>{otras.map((o) => <li><a href={`/reservas/${o.id}/`}>{o.instalacion}</a></li>)}</ul></>}
+  </nav>
+</Articulo>

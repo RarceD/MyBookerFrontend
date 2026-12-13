@@ -1,0 +1,41 @@
+---
+import Articulo from '../../components/Articulo.astro';
+const preguntas: [string, string][] = [
+  ['¿Es obligatorio ser presidente de la comunidad?', 'Sí. Según el artículo 13 de la Ley de Propiedad Horizontal, el nombramiento es obligatorio. Quien sea elegido puede pedir al juez que le releve dentro del mes siguiente a ocupar el cargo, alegando las razones.'],
+  ['¿Cuánto dura el cargo de presidente?', 'Un año, salvo que los estatutos de la comunidad digan otra cosa (artículo 13.7).'],
+  ['¿El presidente cobra?', 'La ley no lo prevé. Es un cargo gratuito salvo que la junta acuerde otra cosa.'],
+  ['¿Qué hace el presidente si no hay administrador?', 'Si la comunidad no tiene administrador ni secretario nombrados, el presidente asume esas funciones, salvo que los estatutos o la junta digan otra cosa (artículo 13.5).'],
+];
+---
+<Articulo title="Funciones del presidente de la comunidad de vecinos (guía práctica) | MeApunto" description="Qué hace el presidente de una comunidad de propietarios según la Ley de Propiedad Horizontal: representación, convocar la junta, actas, vecinos molestos y qué puede delegar en el administrador." h1="Funciones del presidente de la comunidad de vecinos" entradilla="Te ha tocado la presidencia. Esto es lo que dice la ley que te corresponde, lo que se suele delegar en el administrador y cómo quitarte trabajo del día a día." actualizado="2026-12-12" tipo="guia" preguntas={preguntas}>
+  <h2>Cómo se elige</h2>
+  <p>El presidente se nombra entre los propietarios por elección o, en su defecto, por turno rotatorio o sorteo (artículo 13.2 de la Ley de Propiedad Horizontal). El cargo es obligatorio y dura un año, salvo que los estatutos fijen otro plazo.</p>
+
+  <h2>Lo que le corresponde por ley</h2>
+  <h3>Representar a la comunidad</h3>
+  <p>El presidente representa legalmente a la comunidad en juicio y fuera de él en todos los asuntos que la afecten (artículo 13.3). Firma en su nombre los contratos que la junta aprueba y la representa ante el ayuntamiento, los proveedores y los tribunales.</p>
+  <h3>Convocar la junta</h3>
+  <p>Convoca la junta ordinaria, al menos una vez al año, y las extraordinarias cuando lo considere conveniente o lo pida la cuarta parte de los propietarios o un número que represente al menos el 25 % de las cuotas (artículo 16.1). La convocatoria la suele preparar el administrador.</p>
+  <h3>Presidir la reunión y firmar el acta</h3>
+  <p>Modera la junta y firma el acta junto al secretario, al terminar la reunión o dentro de los diez días naturales siguientes (artículo 19.3).</p>
+  <h3>Actuar ante un vecino molesto</h3>
+  <p>Si un vecino realiza actividades molestas, insalubres, peligrosas o prohibidas, el presidente le requiere que cese. Si no lo hace, puede iniciar la acción de cesación con autorización de la junta (artículo 7.2).</p>
+  <h3>Sustituir al administrador si no lo hay</h3>
+  <p>Sin administrador ni secretario nombrados, sus funciones recaen en el presidente (artículo 13.5).</p>
+
+  <h2>Lo que puedes delegar</h2>
+  <p>La gestión diaria la lleva el administrador de fincas: cuentas, recibos, morosos, seguros, proveedores, convocatorias y actas. El presidente decide y firma, pero no tiene que hacerlo todo a mano.</p>
+  <p>Hay otra parte del día a día que no es del administrador y acaba siempre en el presidente: las quejas entre vecinos por las zonas comunes. Quién tenía la pista, quién se ha quedado la sala, quién no respeta los turnos de la piscina.</p>
+
+  <h2>Cómo quitarte las quejas por las zonas comunes</h2>
+  <ul>
+    <li><b>Normas por escrito y aprobadas en junta.</b> Lo que no está escrito se discute en cada caso. Tienes un modelo en nuestra guía de <a href="/guias/normas-pista-padel-comunidad-de-vecinos/">normas de la pista de pádel</a>.</li>
+    <li><b>Reservas que todos ven.</b> Cuando cualquier vecino puede ver quién tiene la pista y a qué hora, desaparece el «yo la tenía».</li>
+    <li><b>Que las dudas no lleguen a ti.</b> Si usáis una app de reservas, que la atención a los vecinos la dé la empresa de la app y no el presidente.</li>
+  </ul>
+
+  <nav class="relacionados" slot="relacionados" aria-label="Más guías">
+    <h2>Más guías para la junta</h2>
+    <ul><li><a href="/guias/convocatoria-junta-de-propietarios/">Convocatoria de la junta de propietarios</a></li><li><a href="/guias/normas-de-convivencia-comunidad-de-vecinos/">Normas de convivencia (con modelo)</a></li><li><a href="/guias/aprobar-en-junta-sistema-de-reservas/">Cómo aprobar en junta un sistema de reservas</a></li></ul>
+  </nav>
+</Articulo>

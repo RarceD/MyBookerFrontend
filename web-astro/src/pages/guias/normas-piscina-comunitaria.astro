@@ -1,0 +1,50 @@
+---
+import Articulo from '../../components/Articulo.astro';
+const preguntas: [string, string][] = [
+  ['¿Qué normativa se aplica a la piscina de una comunidad de vecinos?', 'El Real Decreto 742/2013 fija los criterios técnico-sanitarios de las piscinas y clasifica las de comunidades de propietarios como de uso privado tipo 3A. A partir de ahí, cada comunidad autónoma desarrolla sus propias normas (socorrista, aforo, controles del agua), y algunos ayuntamientos añaden las suyas.'],
+  ['¿Es obligatorio el socorrista en la piscina comunitaria?', 'Depende de la comunidad autónoma y, en muchas, del tamaño de la piscina o del número de viviendas. Consulta la norma de tu comunidad autónoma o pregunta a tu administrador antes de cada temporada.'],
+  ['¿Se puede limitar el aforo o hacer turnos?', 'Sí. La junta puede fijar un aforo máximo y turnos por franjas como normas de régimen interior, siempre dentro de lo que diga la normativa sanitaria.'],
+  ['¿Quién aprueba las normas de la piscina?', 'La junta de propietarios, por mayoría simple, como normas de régimen interior (artículos 6 y 17.7 de la Ley de Propiedad Horizontal).'],
+];
+---
+<Articulo title="Piscina comunitaria: normas, normativa y modelo para la junta | MeApunto" description="Qué normativa se aplica a la piscina de una comunidad de vecinos, qué normas internas aprobar en junta (horario, aforo, invitados, turnos) y un modelo listo para copiar." h1="Normas de la piscina comunitaria" entradilla="Cada verano se repiten las mismas preguntas: cuántos invitados, hasta qué hora, qué hacer si está llena. Separa lo que marca la ley de lo que decide la junta, y lleva a la reunión un texto ya escrito." actualizado="2026-12-12" tipo="guia" preguntas={preguntas}>
+  <h2>Lo que marca la ley</h2>
+  <p>El <b>Real Decreto 742/2013</b> establece los criterios técnico-sanitarios de las piscinas en España. Las de comunidades de propietarios entran como piscinas de uso privado <b>tipo 3A</b>, a las que se aplica una parte de ese decreto.</p>
+  <p>Una de esas obligaciones es tener a la vista de los bañistas las <b>normas de uso</b>, si hay <b>socorrista</b> o no, los <b>teléfonos de emergencias</b> y los <b>productos químicos</b> que se usan en el agua (artículos 3.2 y 14).</p>
+  <p>El resto lo regula <b>cada comunidad autónoma</b>, y a veces el ayuntamiento: si hace falta socorrista, el aforo, los controles del agua o la documentación que hay que tener a mano. Varía bastante de una región a otra, así que conviene que el administrador lo revise antes de abrir cada temporada.</p>
+
+  <h2>Lo que decide la junta</h2>
+  <p>Todo lo que tiene que ver con la convivencia se aprueba como <b>normas de régimen interior</b> (artículo 6 de la Ley de Propiedad Horizontal), por mayoría simple:</p>
+  <ul>
+    <li><b>Temporada y horario:</b> fechas de apertura y cierre, y horas de baño.</li>
+    <li><b>Aforo y turnos:</b> cuántas personas a la vez y, si se llena, turnos por franjas con reserva previa.</li>
+    <li><b>Invitados:</b> cuántos por vivienda y día, y si pagan o no.</li>
+    <li><b>Menores:</b> a partir de qué edad pueden bañarse sin un adulto.</li>
+    <li><b>Convivencia:</b> comida, bebida, envases de cristal, música, balones y colchonetas.</li>
+    <li><b>Acceso:</b> pulsera, carné o lista por vivienda.</li>
+  </ul>
+
+  <h2>Modelo de normas para copiar</h2>
+  <p>Cambia lo que va entre corchetes. Revisa antes que no contradiga la normativa de tu comunidad autónoma.</p>
+  <blockquote>
+    <p><b>Normas de uso de la piscina de [nombre de la comunidad]</b></p>
+    <ol>
+      <li>La piscina abre del [15 de junio] al [15 de septiembre], de [11:00] a [21:00].</li>
+      <li>Solo pueden usarla los residentes y sus invitados. Cada vivienda puede traer hasta [4] invitados al día, que deberán ir acompañados de un residente.</li>
+      <li>El aforo máximo es de [número] personas. Cuando se alcance, se usarán turnos de [2 horas] con reserva previa [en la app de la comunidad].</li>
+      <li>Los menores de [12] años deben estar acompañados por un adulto, que es responsable de ellos.</li>
+      <li>Es obligatorio ducharse antes del baño. No se permiten envases de cristal en el recinto.</li>
+      <li>No se permite comer dentro del recinto del vaso. La música, con auriculares.</li>
+      <li>Se seguirán en todo momento las indicaciones del socorrista o del personal de mantenimiento.</li>
+      <li>El incumplimiento de estas normas se tratará en la junta, que puede acordar limitar el acceso a la piscina.</li>
+    </ol>
+  </blockquote>
+
+  <h2>Cuando la piscina se llena</h2>
+  <p>Si en julio y agosto la piscina se queda pequeña, los turnos con reserva son la salida más justa: cada vivienda sabe cuándo le toca y nadie tiene que vigilar en la puerta. Con una app de reservas, el aforo de cada turno lo controla el propio sistema y la lista de quién ha reservado está a la vista.</p>
+
+  <nav class="relacionados" slot="relacionados" aria-label="Más guías">
+    <h2>Más guías para la junta</h2>
+    <ul><li><a href="/guias/normas-pista-padel-comunidad-de-vecinos/">Normas de la pista de pádel</a></li><li><a href="/guias/aprobar-en-junta-sistema-de-reservas/">Cómo aprobar en junta un sistema de reservas</a></li></ul>
+  </nav>
+</Articulo>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+---
+<Base title="Página no encontrada | MeApunto" description="Esta página no existe." lang="es" indexar={false}>
+  <Cabecera lang="es" />
+  <main id="contenido" class="legal env">
+    <h1>Esta página no existe</h1>
+    <p class="entrada">Puede que el enlace esté mal o que la hayamos movido.</p>
+    <div class="acciones">
+      <a class="boton boton-principal" href="/">Ir a la portada</a>
+      <a class="boton" href="https://app.meapunto.online">Soy vecino: entrar en la app</a>
+    </div>
+  </main>
+  <Pie lang="es" />
+</Base>
