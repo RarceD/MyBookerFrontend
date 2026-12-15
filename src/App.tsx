@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { createBrowserRouter, RouterProvider, useNavigate } from 'react-router-dom'
 import { GetTokenId } from './api/auth'
+import { URL_REQUEST } from './api/request'
 import Footer from './components/Footer'
 import HeaderRaad from './components/HeaderRaad'
 import NoConnection from './pages/NoConnection'
@@ -9,6 +10,7 @@ import { applyAppBranding } from './util/branding'
 import ResponsiveHandler from './components/ResponsiveHandler'
 import { initTranslationModule } from './util/translationService'
 import { startBookingNotifications } from './util/notifications'
+import { reportPlatform } from './util/platform'
 
 const Comunity = lazy(() => import('./pages/Comunity'));
 const Courts = lazy(() => import('./pages/Courts'));
@@ -180,6 +182,7 @@ function App() {
     }
 
     applyAppBranding();
+    void reportPlatform(URL_REQUEST);
 
     // Synchronous now (translations are bundled), so they are ready before the
     // router renders and no raw translation keys can ever flash on screen.
