@@ -2,8 +2,10 @@ import { Capacitor } from '@capacitor/core';
 
 export type AppPlatform = 'web' | 'ios' | 'android' | 'unknown';
 
-const PLATFORM_SESSION_KEY = 'platform.reported';
 const USER_AGENT_TOKEN = /MeApunto-(ios|android)/i;
+// Avoid duplicate calls within the same JS load (e.g. React StrictMode),
+// but still report again on every page refresh.
+let reportedInThisLoad = false;
 
 declare global {
     interface Window {
@@ -57,14 +59,10 @@ export const detectPlatform = (): AppPlatform => {
     }
 };
 
-/** Reports the current platform to the backend once per browser/app session. */
+/** Reports the current platform to the backend once per page load. */
 export const reportPlatform = async (urlRequest: string): Promise<void> => {
-    if (typeof window === 'undefined') return;
-    try {
-        if (sessionStorage.getItem(PLATFORM_SESSION_KEY)) return;
-    } catch {
-        // Storage unavailable: still try to report on this load.
-    }
+    if (typeof window === 'undefined' || reportedInThisLoad) return;
+    reportedInThisLoad = true;
 
     const platform = detectPlatform();
     try {
@@ -73,11 +71,6 @@ export const reportPlatform = async (urlRequest: string): Promise<void> => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ platform }),
         });
-        try {
-            sessionStorage.setItem(PLATFORM_SESSION_KEY, '1');
-        } catch {
-            // Ignore storage errors.
-        }
     } catch {
         // Reporting must never break the app.
     }
