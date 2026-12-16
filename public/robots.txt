@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /stats
-Sitemap: https://meapunto.online/sitemap.xml
+Sitemap: https://meapunto.online/sitemap-index.xml
