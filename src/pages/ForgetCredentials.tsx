@@ -1,7 +1,7 @@
 import SendIcon from '@mui/icons-material/Send';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { Alert, Box, Button, Collapse, Stack, Typography } from '@mui/material';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { forgetCredentials } from '../api/actions';
 import TextFieldRaad from '../components/TextFieldRaad';
@@ -13,11 +13,18 @@ const ForgetCredentials = () => {
     const navigate = useNavigate();
     const [secretNumber, setSecretNumber] = useState('');
     const [status, setStatus] = useState<Status>('idle');
+    const [sending, setSending] = useState(false);
+    const inFlight = useRef(false);
 
     const forgetPassRequest = () => {
-        if (secretNumber.length === 0) return;
+        // A second request would replace the password of the first email
+        if (secretNumber.length === 0 || inFlight.current) return;
+        inFlight.current = true;
+        setSending(true);
         forgetCredentials(secretNumber, (response: any) => {
-            if (response['success'] === false) {
+            setSending(false);
+            if (!response?.success) {
+                inFlight.current = false;
                 setStatus('error');
             } else {
                 setStatus('success');
@@ -78,6 +85,7 @@ const ForgetCredentials = () => {
                         size="large"
                         endIcon={<SendIcon />}
                         onClick={forgetPassRequest}
+                        disabled={sending || status === 'success'}
                         sx={{ py: 1.4 }}
                     >
                         {translate('forget.requestOne')}
