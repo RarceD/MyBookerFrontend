@@ -7,7 +7,7 @@
 - Panel para el administrador: buscar por código o correo, crear cuentas, cambiar correo o contraseña, comprobar códigos.
 - En uso en 60 urbanizaciones con 8.660 viviendas (diciembre de 2026).
 - Se paga una cuota anual por vivienda, en una sola factura a la comunidad. Sin alta, sin extras, sin permanencia. Precio cerrado en la demo.
-- Empresa: Hexenta Software SL (Burgos, España). Correo meapunto.online@gmail.com.
+- Empresa: Hexenta Software SL (Burgos, España). Correo contacto@meapunto.online.
 
 ## Páginas
 
