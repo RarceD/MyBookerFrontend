@@ -6,7 +6,7 @@ export const idiomas = {
 export type Idioma = keyof typeof idiomas;
 
 export const contacto = {
-  correo: 'meapunto.online@gmail.com',
+  correo: 'contacto@meapunto.online',
   app: 'https://app.meapunto.online',
 };
 
